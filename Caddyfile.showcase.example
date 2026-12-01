@@ -1,0 +1,19 @@
+# Replace the example hostname. Serve on a private network or authenticated VPN.
+# Configure TLS for your trusted hostname before distributing QR codes.
+showcase.example.invalid {
+    tls internal
+    @mobile path /caller /subscriber /assets/* /api/exchange /api/caller/join /api/caller/levels /api/events /api/snapshot /api/messages/*
+    handle @mobile {
+        reverse_proxy 127.0.0.1:8770 {
+            flush_interval -1
+        }
+    }
+    handle {
+        respond 404
+    }
+    header {
+        Referrer-Policy no-referrer
+        Permissions-Policy "microphone=(self), camera=(), geolocation=()"
+        Strict-Transport-Security "max-age=86400"
+    }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "mtn-voice-room",
+  "private": true,
+  "type": "module",
+  "scripts": {"build": "vite build"},
+  "dependencies": {
+    "@livekit/components-react": "2.9.26",
+    "livekit-client": "2.25.0",
+    "react": "19.2.7",
+    "react-dom": "19.2.7"
+  },
+  "devDependencies": {"vite": "7.3.1"}
+}
